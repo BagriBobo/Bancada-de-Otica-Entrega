@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A621CC06-49A2-4FFD-83D1-6F47A25E8314}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>BancadaDeOtica</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildProjectDirectory)\bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\obj\$(Platform)\$(Configuration)\</IntDir>
+    <Allegro_LibraryType>DynamicRelease</Allegro_LibraryType>
+    <Allegro_AddonFont>true</Allegro_AddonFont>
+    <Allegro_AddonTTF>true</Allegro_AddonTTF>
+    <Allegro_AddonImage>true</Allegro_AddonImage>
+    <Allegro_AddonAudio>true</Allegro_AddonAudio>
+    <Allegro_AddonAcodec>true</Allegro_AddonAcodec>
+    <Allegro_AddonPrimitives>true</Allegro_AddonPrimitives>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="audio.c" />
+    <ClCompile Include="debug_lab.c" />
+    <ClCompile Include="game.c" />
+    <ClCompile Include="input.c" />
+    <ClCompile Include="main.c" />
+    <ClCompile Include="optics.c" />
+    <ClCompile Include="phase.c" />
+    <ClCompile Include="record.c" />
+    <ClCompile Include="view.c" />
+    <ClInclude Include="audio.h" />
+    <ClInclude Include="debug_lab.h" />
+    <ClInclude Include="game.h" />
+    <ClInclude Include="input.h" />
+    <ClInclude Include="optics.h" />
+    <ClInclude Include="phase.h" />
+    <ClInclude Include="record.h" />
+    <ClInclude Include="view.h" />
+    <Content Include="assets\cientista.png;assets\audio\quiet-library.ogg;assets\audio\encaixe.wav;assets\audio\sensor.wav;assets\fonts\Inter.ttf;assets\fonts\Rajdhani-SemiBold.ttf;assets\fonts\Inter-OFL.txt;assets\fonts\Rajdhani-OFL.txt" />
+    <Content Include="assets\bancada-arte.png;CREDITOS.md" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="packages\Allegro.5.2.11.3\build\native\Allegro.targets" Condition="Exists('packages\Allegro.5.2.11.3\build\native\Allegro.targets')" />
+  <Target Name="CheckAllegro" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('packages\Allegro.5.2.11.3\build\native\Allegro.targets')" Text="Restaure os pacotes NuGet da solucao antes de compilar (Allegro 5.2.11.3)." />
+  </Target>
+  <Target Name="CopyGameAssets" AfterTargets="Build">
+    <Copy SourceFiles="@(Content)" DestinationFiles="@(Content->'$(TargetDir)%(Identity)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

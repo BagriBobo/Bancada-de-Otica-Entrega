@@ -1,0 +1,23 @@
+BANCADA DE OTICA - WINDOWS 10 OU 11 x64
+
+1. Execute BancadaDeOtica-Setup-x64.exe com sua conta de usuario.
+2. Abra Bancada de Otica no menu Iniciar.
+
+A pasta instalada e %LOCALAPPDATA%\Programs\BancadaDeOtica.
+O executavel, as DLLs e a pasta assets precisam ficar juntos.
+O instalador inclui o runtime VC++ junto ao executavel.
+Consulte versao.txt para a versao e o commit deste pacote.
+
+Para remover ou atualizar, feche o jogo e execute remover.cmd na pasta
+instalada. O recorde permanece em %LOCALAPPDATA%\BancadaDeOtica.
+Exclua recorde.txt dessa pasta se quiser zerar seus pontos.
+
+Controles: mouse para mover as pecas, Q/E para girar, M para silenciar,
+F9 para o laboratorio e Esc para sair. A janela usa o tamanho da area util
+do monitor e nao pode ser redimensionada.
+
+Allegro 5.2.11.3 (licenca zlib), pacote oficial:
+https://www.nuget.org/packages/Allegro/5.2.11.3
+https://licenses.nuget.org/Zlib
+Runtime do Visual C++ redistribuido junto ao aplicativo:
+https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution
