@@ -1,15 +1,18 @@
 BANCADA DE OTICA - WINDOWS 10 OU 11 x64
 
 1. Execute BancadaDeOtica-Setup-x64.exe com sua conta de usuario.
-2. Abra Bancada de Otica no menu Iniciar.
+2. Abra Bancada de Otica na area de trabalho pelo atalho com o cientista.
 
 A pasta instalada e %LOCALAPPDATA%\Programs\BancadaDeOtica.
 O executavel, as DLLs e a pasta assets precisam ficar juntos.
 O instalador inclui o runtime VC++ junto ao executavel.
+O arquivo EXE do instalador contem o pacote inteiro.
 Consulte versao.txt para a versao e o commit deste pacote.
 
-Para remover ou atualizar, feche o jogo e execute remover.cmd na pasta
-instalada. O recorde permanece em %LOCALAPPDATA%\BancadaDeOtica.
+Para atualizar, feche o jogo e execute o novo instalador.
+Para remover, feche o jogo e escolha Bancada de Otica em Configuracoes >
+Aplicativos. Tambem pode executar remover.cmd na pasta instalada.
+O recorde permanece em %LOCALAPPDATA%\BancadaDeOtica.
 Exclua recorde.txt dessa pasta se quiser zerar seus pontos.
 
 Controles: mouse para mover as pecas, Q/E para girar, M para silenciar,

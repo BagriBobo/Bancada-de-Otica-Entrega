@@ -31,7 +31,7 @@ foreach ($name in @('Inter.ttf', 'Rajdhani-SemiBold.ttf', 'Inter-OFL.txt', 'Rajd
 foreach ($name in @('quiet-library.ogg', 'encaixe.wav', 'sensor.wav')) {
     Copy-Item -LiteralPath (Join-Path $release "assets\audio\$name") -Destination $sounds
 }
-foreach ($name in @('remover.cmd', 'remover.ps1', 'Instalacao.txt', 'LICENCAS-TERCEIROS.txt')) {
+foreach ($name in @('remover.cmd', 'remover.ps1', 'Instalacao.txt', 'LICENCAS-TERCEIROS.txt', 'cientista.ico')) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $payload
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot '..\README.md') -Destination $payload
@@ -93,6 +93,28 @@ $process = Start-Process -FilePath $iexpress -ArgumentList '/N BancadaDeOtica.se
     -WorkingDirectory $output -PassThru -Wait -WindowStyle Hidden
 if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $installer -PathType Leaf)) {
     throw "IExpress falhou, codigo $($process.ExitCode)."
+}
+
+# Confira o EXE final: a presenca do ZIP na pasta de trabalho nao prova que foi incorporado.
+$verification = (New-Item -ItemType Directory -Path (Join-Path $output 'verificacao')).FullName
+try {
+    $process = Start-Process -FilePath $installer -ArgumentList "/Q /T:`"$verification`" /C" `
+        -WorkingDirectory $verification -PassThru -Wait -WindowStyle Hidden
+    if ($process.ExitCode -ne 0) { throw "Falha ao extrair o instalador, codigo $($process.ExitCode)." }
+    foreach ($name in @('instalar.cmd', 'instalar.ps1', 'jogo.zip')) {
+        $extracted = Join-Path $verification $name
+        if (-not (Test-Path -LiteralPath $extracted -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $extracted).Hash -ne (Get-FileHash -LiteralPath (Join-Path $output $name)).Hash) {
+            throw "Conteudo incorporado ausente ou diferente: $name."
+        }
+    }
+} catch {
+    Remove-Item -LiteralPath $installer
+    throw
+} finally {
+    if ([IO.Path]::GetDirectoryName($verification) -eq $output) {
+        Remove-Item -LiteralPath $verification -Recurse
+    }
 }
 Get-Item -LiteralPath $installer | Select-Object FullName, Length
 Get-FileHash -LiteralPath $installer

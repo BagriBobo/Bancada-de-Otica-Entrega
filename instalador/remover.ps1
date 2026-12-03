@@ -1,3 +1,5 @@
+param([switch] $Interactive)
+
 $ErrorActionPreference = 'Stop'
 
 try {
@@ -14,16 +16,31 @@ try {
     if (Get-Process -Name BancadaDeOtica -ErrorAction SilentlyContinue | Where-Object Path -eq $exe) {
         throw 'Feche a Bancada de Otica antes de remover.'
     }
-    $shortcut = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Bancada de Otica.lnk'
+    $desktop = [Environment]::GetFolderPath('DesktopDirectory')
+    $shortcuts = @(Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Bancada de Otica.lnk')
+    if ($desktop) { $shortcuts += Join-Path $desktop 'Bancada de Otica.lnk' }
+    $shell = New-Object -ComObject WScript.Shell
+    Set-Location -LiteralPath (Split-Path -Parent $app)
+    [Environment]::CurrentDirectory = (Get-Location).ProviderPath
     Remove-Item -LiteralPath $appDirectory.FullName -Recurse
-    if (Test-Path -LiteralPath $shortcut -PathType Leaf) {
-        $shell = New-Object -ComObject WScript.Shell
-        if ($shell.CreateShortcut($shortcut).TargetPath -eq $exe) {
+    foreach ($shortcut in $shortcuts) {
+        if ((Test-Path -LiteralPath $shortcut -PathType Leaf) -and $shell.CreateShortcut($shortcut).TargetPath -eq $exe) {
             Remove-Item -LiteralPath $shortcut
         }
     }
-    Write-Host 'Jogo removido. Seu recorde foi preservado.'
+    $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\BancadaDeOtica'
+    if ((Get-ItemPropertyValue -LiteralPath $uninstallKey -Name InstallLocation -ErrorAction SilentlyContinue) -eq $app) {
+        Remove-Item -LiteralPath $uninstallKey
+    }
+    $message = 'Jogo removido. Seu recorde foi preservado.'
+    Write-Host $message
+    if ($Interactive) { $null = $shell.Popup($message, 8, 'Bancada de Otica', 64) }
 } catch {
-    [Console]::Error.WriteLine($_.Exception.Message)
+    $message = $_.Exception.Message
+    [Console]::Error.WriteLine($message)
+    if ($Interactive) {
+        $shell = New-Object -ComObject WScript.Shell
+        $null = $shell.Popup($message, 0, 'Bancada de Otica', 16)
+    }
     exit 1
 }
